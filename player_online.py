@@ -1560,7 +1560,7 @@ class OnlineMixin:
             or "external javascript" in lowered
             or "yt-dlp-ejs" in lowered
         ):
-            return "yt-dlp-ejs is missing or outdated"
+            return "yt-dlp or yt-dlp-ejs is outdated"
         if "Only images are available" in err or "downloaded file is empty" in err:
             return "YouTube returned no playable audio/video formats"
         if "--cookies-from-browser" in err or "cookies" in err.lower():

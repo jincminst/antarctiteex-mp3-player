@@ -173,8 +173,15 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 # from. Keeping it as "." also gives callers a useful default after the module
 # has been installed into site-packages.
 DEFAULT_MP3_FOLDER = "."
-LOCAL_YT_DLP = os.path.join(APP_DIR, ".yt-dlp-venv", "bin", "yt-dlp")
-YT_DLP_BIN = LOCAL_YT_DLP if os.path.exists(LOCAL_YT_DLP) else "yt-dlp"
+# Use the yt-dlp installed beside the Python interpreter running the player.
+# A project-local helper venv used to take precedence here, but that copy could
+# become stale even after the package environment was upgraded.
+ENV_YT_DLP = os.environ.get("ANTARCTITEEX_YT_DLP", "").strip()
+ENVIRONMENT_YT_DLP = os.path.join(os.path.dirname(sys.executable), "yt-dlp")
+YT_DLP_BIN = (
+    ENV_YT_DLP
+    or (ENVIRONMENT_YT_DLP if os.path.isfile(ENVIRONMENT_YT_DLP) else "yt-dlp")
+)
 AUDIO_BUFFER_SIZE = 8192
 INITIAL_INTERNAL_VOL = 0.4
 CACHE_FILE = ".mp3cache.json"

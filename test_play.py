@@ -1829,7 +1829,7 @@ class PureHelperTests(unittest.TestCase):
         )
         self.assertIn("Deno, Node, or QuickJS", player._yt_dlp_error(runtime))
         self.assertEqual(
-            player._yt_dlp_error(scripts), "yt-dlp-ejs is missing or outdated"
+            player._yt_dlp_error(scripts), "yt-dlp or yt-dlp-ejs is outdated"
         )
 
     def test_time_and_truncation_formatters(self):
